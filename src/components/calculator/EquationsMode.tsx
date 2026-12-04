@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import {
   EquationResult,
@@ -83,13 +84,9 @@ export const EquationsMode: React.FC = () => {
       <span dir="ltr" className="math-ltr text-[11px] font-semibold text-[var(--text-muted)]">
         {label}
       </span>
-      <input
-        type="text"
+      <NativeInput
         dir="ltr"
         inputMode="decimal"
-        autoComplete="off"
-        autoCorrect="off"
-        spellCheck={false}
         value={val}
         onChange={(e) => onChange(e.target.value)}
         className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -149,10 +146,8 @@ export const EquationsMode: React.FC = () => {
             <div dir="ltr" className="space-y-2">
               {lin2.map((row, rIdx) => (
                 <div key={rIdx} className="grid grid-cols-5 items-center gap-1.5">
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[0]}
                     onChange={(e) => {
                       const next = lin2.map((r) => [...r]);
@@ -163,10 +158,8 @@ export const EquationsMode: React.FC = () => {
                     className="math-ltr rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] py-2 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
                   />
                   <span className="math-ltr text-center text-xs text-[var(--text-muted)]">x +</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[1]}
                     onChange={(e) => {
                       const next = lin2.map((r) => [...r]);
@@ -177,10 +170,8 @@ export const EquationsMode: React.FC = () => {
                     className="math-ltr rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] py-2 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
                   />
                   <span className="math-ltr text-center text-xs text-[var(--text-muted)]">y =</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[2]}
                     onChange={(e) => {
                       const next = lin2.map((r) => [...r]);
@@ -202,10 +193,8 @@ export const EquationsMode: React.FC = () => {
             <div dir="ltr" className="space-y-2 overflow-x-auto scroll-x-region">
               {lin3.map((row, rIdx) => (
                 <div key={rIdx} className="grid min-w-[290px] grid-cols-7 items-center gap-1">
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[0]}
                     onChange={(e) => {
                       const next = lin3.map((r) => [...r]);
@@ -216,10 +205,8 @@ export const EquationsMode: React.FC = () => {
                     className="math-ltr rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] py-2 text-center text-xs font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
                   />
                   <span className="math-ltr text-center text-[11px] text-[var(--text-muted)]">x+</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[1]}
                     onChange={(e) => {
                       const next = lin3.map((r) => [...r]);
@@ -230,10 +217,8 @@ export const EquationsMode: React.FC = () => {
                     className="math-ltr rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] py-2 text-center text-xs font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
                   />
                   <span className="math-ltr text-center text-[11px] text-[var(--text-muted)]">y+</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[2]}
                     onChange={(e) => {
                       const next = lin3.map((r) => [...r]);
@@ -244,10 +229,8 @@ export const EquationsMode: React.FC = () => {
                     className="math-ltr rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] py-2 text-center text-xs font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
                   />
                   <span className="math-ltr text-center text-[11px] text-[var(--text-muted)]">z=</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     inputMode="decimal"
-                    autoComplete="off"
                     value={row[3]}
                     onChange={(e) => {
                       const next = lin3.map((r) => [...r]);

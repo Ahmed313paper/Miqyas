@@ -73,12 +73,40 @@ body {
   flex-direction: column;
 }
 
-/* Rule 2: Globally hide all default browser scrollbars */
+/* Rule 2 & Rule 11: Globally hide browser scrollbars & prevent accidental UI text selection */
+html,
+body,
+#root,
 *,
 *::before,
 *::after {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Rule 12: Hide default clear X icon on type="search" anti-autofill inputs */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  display: none;
 }
 
 *::-webkit-scrollbar {

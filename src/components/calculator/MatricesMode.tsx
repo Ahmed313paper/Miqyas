@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import { computeMatrixOp, formatNumber, MatrixOpResult } from '../../utils/mathEngine';
 
@@ -63,11 +64,9 @@ export const MatricesMode: React.FC = () => {
       >
         {grid.map((row, r) =>
           row.map((val, c) => (
-            <input
+            <NativeInput
               key={`${r}-${c}`}
-              type="text"
               inputMode="decimal"
-              autoComplete="off"
               aria-label={`${title} [${r + 1},${c + 1}]`}
               value={val}
               onChange={(e) => {
@@ -120,11 +119,9 @@ export const MatricesMode: React.FC = () => {
             <span dir="ltr" className="math-ltr text-xs font-semibold text-[var(--text-muted)]">
               k =
             </span>
-            <input
-              type="text"
+            <NativeInput
               dir="ltr"
               inputMode="decimal"
-              autoComplete="off"
               value={scalarK}
               onChange={(e) => setScalarK(e.target.value)}
               aria-label={t.calc.scalarK}

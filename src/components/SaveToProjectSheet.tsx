@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookmarkCheck, FolderPlus, X } from 'lucide-react';
 import { useAppBridge } from '../context/AppBridgeContext';
+import { NativeInput } from './ui/NativeInput';
 import { getCopy } from '../utils/i18n';
 
 export const SaveToProjectSheet: React.FC = () => {
@@ -91,10 +92,12 @@ export const SaveToProjectSheet: React.FC = () => {
           <span className="text-xs font-semibold text-[var(--text-secondary)]">
             {pl.itemLabel}
           </span>
-          <input
-            type="text"
+          <NativeInput
+            inputMode="text"
+            numeric={false}
             value={label}
             onChange={(e) => setLabel(e.target.value)}
+            onEnter={() => void handleSave()}
             placeholder={pl.itemLabelPlaceholder}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
           />
@@ -122,10 +125,12 @@ export const SaveToProjectSheet: React.FC = () => {
             <FolderPlus className="h-3.5 w-3.5 text-[#A78BFA]" />
             <span>{pl.orCreateProject}</span>
           </span>
-          <input
-            type="text"
+          <NativeInput
+            inputMode="text"
+            numeric={false}
             value={newProjName}
             onChange={(e) => setNewProjName(e.target.value)}
+            onEnter={() => void handleSave()}
             placeholder={pl.newProjectPlaceholder}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2 text-xs text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
           />

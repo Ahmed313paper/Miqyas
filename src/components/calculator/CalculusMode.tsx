@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import {
   computeDefiniteIntegral,
@@ -76,14 +77,13 @@ export const CalculusMode: React.FC = () => {
           <span className="text-xs font-semibold text-[var(--text-secondary)]">
             {t.calc.functionFx}
           </span>
-          <input
-            type="text"
+          <NativeInput
             dir="ltr"
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
+            inputMode="text"
+            numeric={false}
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
+            onEnter={handleCompute}
             placeholder="x^2 + sin(x)"
             className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2.5 text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
           />
@@ -108,13 +108,12 @@ export const CalculusMode: React.FC = () => {
             <span className="text-xs font-semibold text-[var(--text-secondary)]">
               {t.calc.atPointX}
             </span>
-            <input
-              type="text"
+            <NativeInput
               dir="ltr"
               inputMode="decimal"
-              autoComplete="off"
               value={pointX}
               onChange={(e) => setPointX(e.target.value)}
+              onEnter={handleCompute}
               className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2.5 text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
             />
           </label>
@@ -124,13 +123,12 @@ export const CalculusMode: React.FC = () => {
               <span className="text-xs font-semibold text-[var(--text-secondary)]">
                 {t.calc.lowerA}
               </span>
-              <input
-                type="text"
+              <NativeInput
                 dir="ltr"
                 inputMode="decimal"
-                autoComplete="off"
                 value={limitA}
                 onChange={(e) => setLimitA(e.target.value)}
+                onEnter={handleCompute}
                 className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
               />
             </label>
@@ -138,13 +136,12 @@ export const CalculusMode: React.FC = () => {
               <span className="text-xs font-semibold text-[var(--text-secondary)]">
                 {t.calc.upperB}
               </span>
-              <input
-                type="text"
+              <NativeInput
                 dir="ltr"
                 inputMode="decimal"
-                autoComplete="off"
                 value={limitB}
                 onChange={(e) => setLimitB(e.target.value)}
+                onEnter={handleCompute}
                 className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
               />
             </label>

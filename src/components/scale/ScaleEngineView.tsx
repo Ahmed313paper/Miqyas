@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, BookmarkPlus, Check, Copy } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import { formatNumber } from '../../utils/mathEngine';
 import {
@@ -256,11 +257,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.inputValue}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={inputVal}
                     onChange={(e) => setInputVal(e.target.value)}
                     data-testid="scale-input-val"
@@ -295,11 +294,9 @@ export const ScaleEngineView: React.FC = () => {
                   </span>
                   <div dir="ltr" className="flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 py-1">
                     <span className="math-ltr whitespace-nowrap shrink-0 text-xs font-bold text-[var(--text-muted)]">1 :</span>
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="numeric"
-                      autoComplete="off"
                       aria-label={t.scale.customScale}
                       value={customScaleText}
                       onChange={(e) => {
@@ -471,11 +468,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.sourcePaperLen}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={s2sLength}
                     onChange={(e) => setS2sLength(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2.5 text-lg font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -505,11 +500,9 @@ export const ScaleEngineView: React.FC = () => {
                   </span>
                   <div dir="ltr" className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5">
                     <span className="math-ltr whitespace-nowrap shrink-0 text-sm font-bold text-[var(--text-muted)]">1 :</span>
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="numeric"
-                      autoComplete="off"
                       value={sourceScale}
                       onChange={(e) => setSourceScale(e.target.value)}
                       className="math-ltr w-full bg-transparent text-base font-bold text-[var(--text-primary)] focus:outline-none"
@@ -523,11 +516,9 @@ export const ScaleEngineView: React.FC = () => {
                   </span>
                   <div dir="ltr" className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5">
                     <span className="math-ltr whitespace-nowrap shrink-0 text-sm font-bold text-[var(--text-muted)]">1 :</span>
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="numeric"
-                      autoComplete="off"
                       value={targetScale}
                       onChange={(e) => setTargetScale(e.target.value)}
                       className="math-ltr w-full bg-transparent text-base font-bold text-[var(--text-primary)] focus:outline-none"
@@ -630,11 +621,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.areaInput}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={areaInput}
                     onChange={(e) => setAreaInput(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2.5 text-lg font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -666,11 +655,9 @@ export const ScaleEngineView: React.FC = () => {
                 </span>
                 <div dir="ltr" className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5">
                   <span className="math-ltr whitespace-nowrap shrink-0 text-sm font-bold text-[var(--text-muted)]">1 :</span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="numeric"
-                    autoComplete="off"
                     value={areaScaleText}
                     onChange={(e) => setAreaScaleText(e.target.value)}
                     className="math-ltr w-full bg-transparent text-base font-bold text-[var(--text-primary)] focus:outline-none"
@@ -750,11 +737,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.projectWidth}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={projWidth}
                     onChange={(e) => setProjWidth(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-base font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -765,11 +750,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.projectLength}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={projLength}
                     onChange={(e) => setProjLength(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-base font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -836,11 +819,9 @@ export const ScaleEngineView: React.FC = () => {
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {t.scale.marginMm}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="numeric"
-                    autoComplete="off"
                     value={marginMm}
                     onChange={(e) => setMarginMm(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"

@@ -9,6 +9,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import { formatNumber } from '../../utils/mathEngine';
 import {
@@ -247,12 +248,10 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                     ))}
                   </div>
                 </div>
-                <input
+                <NativeInput
                   id="stair-floor-height"
-                  type="text"
                   dir="ltr"
                   inputMode="decimal"
-                  autoComplete="off"
                   value={heightInput}
                   onChange={(e) => setHeightInput(e.target.value)}
                   className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2 text-lg font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -294,11 +293,9 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                   <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
                     {t.engineering.stairs.slabThickness}
                   </span>
-                  <input
-                    type="text"
+                  <NativeInput
                     dir="ltr"
                     inputMode="decimal"
-                    autoComplete="off"
                     value={slabThickness}
                     onChange={(e) => setSlabThickness(e.target.value)}
                     className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -310,11 +307,9 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                     <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
                       {t.engineering.stairs.landingWidth}
                     </span>
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="decimal"
-                      autoComplete="off"
                       value={landingWidth}
                       onChange={(e) => setLandingWidth(e.target.value)}
                       className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -855,11 +850,9 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                 {rampMode === 'ratio' ? (
                   <div dir="ltr" className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2">
                     <span className="math-ltr whitespace-nowrap shrink-0 text-sm font-bold text-[var(--text-muted)]">1 :</span>
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="decimal"
-                      autoComplete="off"
                       value={rampRatioInput}
                       onChange={(e) => {
                         setRampPreset('custom');
@@ -870,11 +863,9 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                   </div>
                 ) : (
                   <div dir="ltr" className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2">
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="decimal"
-                      autoComplete="off"
                       value={rampPercentInput}
                       onChange={(e) => {
                         setRampPreset('custom');
@@ -915,12 +906,10 @@ export const StairsAndRampsPage: React.FC<StairsAndRampsPageProps> = ({ onBack }
                     ))}
                   </div>
                 </div>
-                <input
+                <NativeInput
                   id="ramp-rise"
-                  type="text"
                   dir="ltr"
                   inputMode="decimal"
-                  autoComplete="off"
                   value={riseInput}
                   onChange={(e) => setRiseInput(e.target.value)}
                   className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2 text-lg font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"

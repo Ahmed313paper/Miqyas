@@ -108,6 +108,29 @@ const MiqyasShell: React.FC = () => {
     setExpandedSettingKey,
   ]);
 
+  // Rule 11: Block browser long-press context menu & Chrome Touch-to-Search outside editable inputs
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      const rawTarget = e.target as Node | null;
+      const el =
+        rawTarget && rawTarget.nodeType === 3
+          ? rawTarget.parentElement
+          : (rawTarget as HTMLElement | null);
+      if (
+        el &&
+        (el.tagName === 'INPUT' ||
+          el.tagName === 'TEXTAREA' ||
+          el.isContentEditable ||
+          Boolean(el.closest('input, textarea, [contenteditable="true"]')))
+      ) {
+        return;
+      }
+      e.preventDefault();
+    };
+    document.addEventListener('contextmenu', handleContextMenu);
+    return () => document.removeEventListener('contextmenu', handleContextMenu);
+  }, []);
+
   const cycleQuickTheme = () => {
     const next = settings.theme === 'light' ? 'oled' : 'light';
     void updateSettings({ theme: next });

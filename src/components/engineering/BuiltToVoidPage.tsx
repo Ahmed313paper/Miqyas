@@ -9,6 +9,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import { formatNumber } from '../../utils/mathEngine';
 import {
@@ -106,11 +107,9 @@ export const BuiltToVoidPage: React.FC<BuiltToVoidPageProps> = ({ onBack }) => {
   ) => (
     <label className="block space-y-1">
       <span className="text-[11px] font-semibold text-[var(--text-secondary)]">{label}</span>
-      <input
-        type="text"
+      <NativeInput
         dir="ltr"
         inputMode="decimal"
-        autoComplete="off"
         value={val}
         onChange={(e) => onChange(e.target.value)}
         className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-base font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
@@ -520,8 +519,9 @@ export const BuiltToVoidPage: React.FC<BuiltToVoidPageProps> = ({ onBack }) => {
                   key={z.id}
                   className="grid grid-cols-12 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] p-2.5"
                 >
-                  <input
-                    type="text"
+                  <NativeInput
+                    inputMode="text"
+                    numeric={false}
                     value={z.name}
                     placeholder={bv.zoneNamePlaceholder}
                     onChange={(e) =>
@@ -535,8 +535,7 @@ export const BuiltToVoidPage: React.FC<BuiltToVoidPageProps> = ({ onBack }) => {
                   />
 
                   <div dir="ltr" className="col-span-3 flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1.5">
-                    <input
-                      type="text"
+                    <NativeInput
                       dir="ltr"
                       inputMode="decimal"
                       value={String(z.pct)}

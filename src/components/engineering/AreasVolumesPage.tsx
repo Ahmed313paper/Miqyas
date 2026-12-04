@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookmarkPlus, Check, Compass, Copy } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import {
   Shape2DId,
   Solid3DId,
@@ -127,11 +128,9 @@ export const AreasVolumesPage: React.FC<AreasVolumesPageProps> = ({ onBack }) =>
   const renderField = (label: string, val: string, setVal: (s: string) => void) => (
     <label className="block space-y-1">
       <span className="text-[11px] font-semibold text-[var(--text-secondary)]">{label}</span>
-      <input
-        type="text"
+      <NativeInput
         dir="ltr"
         inputMode="decimal"
-        autoComplete="off"
         value={val}
         onChange={(e) => setVal(e.target.value)}
         className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-base font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"

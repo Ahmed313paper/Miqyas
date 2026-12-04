@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Copy, Search, Star } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
+import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
 import {
   convertUnitValue,
@@ -124,11 +125,9 @@ export const UnitConverterView: React.FC = () => {
       <div className="space-y-2.5 shrink-0">
         <div className="relative">
           <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-          <input
-            type="search"
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
+          <NativeInput
+            inputMode="text"
+            numeric={false}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.units.searchPlaceholder}
@@ -191,13 +190,9 @@ export const UnitConverterView: React.FC = () => {
                 <span className="text-xs font-semibold text-[var(--text-secondary)]">
                   {t.units.amount}
                 </span>
-                <input
-                  type="text"
+                <NativeInput
                   dir="ltr"
                   inputMode="decimal"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  spellCheck={false}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   data-testid="unit-input-value"

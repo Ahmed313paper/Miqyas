@@ -13,6 +13,7 @@ import { DownloadsModal } from './components/DownloadsModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { MiqyasLogo } from './components/MiqyasLogo';
 import { SaveToProjectSheet } from './components/SaveToProjectSheet';
+import { SplashScreen } from './components/SplashScreen';
 import { CalculatorView } from './components/calculator/CalculatorView';
 import { EngineeringHubView } from './components/engineering/EngineeringHubView';
 import { ScaleEngineView } from './components/scale/ScaleEngineView';
@@ -44,6 +45,7 @@ const MiqyasShell: React.FC = () => {
 
   const { isInstalled } = usePWAInstall();
   const t = getCopy(settings.language);
+  const [showSplash, setShowSplash] = useState(true);
 
   // Subtle Royal Purple pull-refresh feedback indicator (Rule 2)
   const [pullProgress, setPullProgress] = useState(0);
@@ -260,6 +262,9 @@ const MiqyasShell: React.FC = () => {
 
       {/* Cross-App Save to Project Sheet */}
       <SaveToProjectSheet />
+
+      {/* 1.5s Surgical Architectural Splash Screen */}
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
     </div>
   );
 };

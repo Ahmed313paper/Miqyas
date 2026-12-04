@@ -165,3 +165,199 @@ body {
     padding: 0.45rem 0.75rem !important;
   }
 }
+
+/* =========================================================================
+   MIVRA / Miqyas 1.5s Surgical Architectural Splash Choreography
+   Timeline: 0.00s-0.35s CAD Guides | 0.35s-0.85s Vector Snap |
+             0.85s-1.15s Calibration Sweep | 1.15s-1.40s Pixel Lock |
+             1.40s-1.50s Micro-fade reveal
+   ========================================================================= */
+@keyframes miqyas-draw-line {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes miqyas-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes miqyas-outline-cycle {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes miqyas-body-snap {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes miqyas-tick-carve {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes miqyas-calib-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(-36px, 36px);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(38px, -38px);
+  }
+}
+
+@keyframes miqyas-notch-carve {
+  from {
+    opacity: 0;
+    transform: translate(3px, -3px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes miqyas-pixel-detach {
+  from {
+    opacity: 0;
+    transform: translate(9px, -9px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes miqyas-splash-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.miqyas-cad-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: miqyas-draw-line 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+}
+
+.miqyas-cad-group {
+  animation: miqyas-fade-out 0.25s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.miqyas-outline-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: miqyas-outline-cycle 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.miqyas-body-fill {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: miqyas-body-snap 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.51s forwards;
+}
+
+.miqyas-ruler-tick {
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+  animation-name: miqyas-tick-carve;
+  animation-duration: 0.1s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+.miqyas-calib-beam {
+  opacity: 0;
+  animation: miqyas-calib-sweep 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.miqyas-notch {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: miqyas-notch-carve 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.miqyas-pixel {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: miqyas-pixel-detach;
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+.miqyas-splash-overlay {
+  animation: miqyas-splash-exit 0.1s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miqyas-cad-line,
+  .miqyas-cad-group {
+    display: none !important;
+  }
+  .miqyas-outline-path {
+    display: none !important;
+  }
+  .miqyas-calib-beam {
+    display: none !important;
+  }
+  .miqyas-body-fill,
+  .miqyas-notch,
+  .miqyas-pixel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .miqyas-ruler-tick {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .miqyas-splash-overlay {
+    animation: miqyas-fade-out 0.15s ease-out 0.12s forwards !important;
+  }
+}
+

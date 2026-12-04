@@ -16,7 +16,7 @@ interface GithubRelease {
   assets?: ReleaseAsset[];
 }
 
-const RELEASES_PAGE = 'https://github.com/Ahmed313paper/mivra-releases/releases';
+const RELEASES_PAGE = 'https://github.com/Ahmed313paper/project/releases/download/v1.2.0/Miqyas.apk';
 const RELEASES_API = 'https://api.github.com/repos/Ahmed313paper/mivra-releases/releases';
 
 export const DownloadsModal: React.FC = () => {

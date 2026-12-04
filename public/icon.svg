@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#7C3AED"/>
+  <defs>
+    <mask id="m-cut">
+      <rect width="512" height="512" fill="black"/>
+      <polygon points="430,72 87,256 266,440" fill="white"/>
+      <polygon points="328,184 189,261 256,333" fill="black"/>
+      <polygon points="159,328 184,302 200,317 174,343" fill="black"/>
+      <polygon points="205,374 230,348 246,364 220,389" fill="black"/>
+      <g stroke="black" stroke-width="7" stroke-linecap="butt">
+        <line x1="115" y1="241" x2="124" y2="257"/>
+        <line x1="133" y1="231" x2="138" y2="241"/>
+        <line x1="151" y1="222" x2="160" y2="238"/>
+        <line x1="169" y1="212" x2="174" y2="222"/>
+        <line x1="187" y1="202" x2="196" y2="218"/>
+        <line x1="205" y1="193" x2="210" y2="202"/>
+        <line x1="223" y1="183" x2="231" y2="199"/>
+        <line x1="241" y1="174" x2="246" y2="183"/>
+        <line x1="259" y1="164" x2="267" y2="180"/>
+        <line x1="276" y1="154" x2="282" y2="164"/>
+        <line x1="294" y1="144" x2="303" y2="160"/>
+        <line x1="312" y1="135" x2="317" y2="144"/>
+        <line x1="330" y1="125" x2="339" y2="141"/>
+        <line x1="348" y1="116" x2="353" y2="125"/>
+        <line x1="366" y1="106" x2="375" y2="122"/>
+        <line x1="403" y1="132" x2="387" y2="124"/>
+        <line x1="394" y1="154" x2="383" y2="148"/>
+        <line x1="384" y1="175" x2="367" y2="167"/>
+        <line x1="374" y1="197" x2="364" y2="192"/>
+        <line x1="365" y1="219" x2="348" y2="211"/>
+        <line x1="355" y1="241" x2="344" y2="236"/>
+        <line x1="345" y1="263" x2="328" y2="255"/>
+        <line x1="335" y1="285" x2="325" y2="280"/>
+        <line x1="326" y1="307" x2="309" y2="299"/>
+        <line x1="316" y1="328" x2="305" y2="323"/>
+        <line x1="306" y1="350" x2="289" y2="342"/>
+        <line x1="296" y1="372" x2="286" y2="367"/>
+        <line x1="287" y1="394" x2="270" y2="386"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF" mask="url(#m-cut)"/>
+  <rect x="84" y="330" width="32" height="32" fill="#FFFFFF"/>
+  <rect x="138" y="348" width="28" height="28" fill="#FFFFFF"/>
+  <rect x="130" y="399" width="22" height="22" fill="#FFFFFF"/>
+  <rect x="179" y="392" width="26" height="26" fill="#FFFFFF"/>
+  <rect x="92" y="420" width="16" height="16" fill="#FFFFFF"/>
+</svg>

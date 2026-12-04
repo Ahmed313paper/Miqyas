@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "مِقياس — Miqyas",
+  "short_name": "مِقياس",
+  "version": "1.2.0",
+  "description": "منظومة MIVRA الهندسية — حاسبة علمية متقدمة ومحول وحدات عالمي يعمل محلياً بالكامل بدون إنترنت.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "theme_color": "#050507",
+  "background_color": "#050507",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

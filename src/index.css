@@ -149,6 +149,14 @@ input[type="search"]::-webkit-search-results-decoration {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+.pt-safe-header {
+  padding-top: calc(env(safe-area-inset-top, 12px) + 8px);
+}
+
+.pt-safe-settings {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+}
+
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }

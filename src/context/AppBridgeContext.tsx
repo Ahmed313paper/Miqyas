@@ -90,6 +90,8 @@ interface AppBridgeContextValue {
   setExpandedSettingKey: (key: string | null) => void;
   activeSubModal: string | null;
   setActiveSubModal: (modal: string | null) => void;
+  unitsSearchOpen: boolean;
+  setUnitsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const AppBridgeContext = createContext<AppBridgeContextValue | null>(null);
@@ -123,6 +125,7 @@ export const AppBridgeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [downloadsOpen, setDownloadsOpen] = useState(false);
   const [expandedSettingKey, setExpandedSettingKey] = useState<string | null>(null);
   const [activeSubModal, setActiveSubModal] = useState<string | null>(null);
+  const [unitsSearchOpen, setUnitsSearchOpen] = useState(false);
 
   const setActiveTab = useCallback((tab: TabId) => {
     setActiveTabRaw(tab);
@@ -364,6 +367,8 @@ export const AppBridgeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setExpandedSettingKey,
         activeSubModal,
         setActiveSubModal,
+        unitsSearchOpen,
+        setUnitsSearchOpen,
       }}
     >
       {children}

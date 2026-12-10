@@ -138,8 +138,8 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div className="h-full w-full overflow-y-auto scroll-region">
-      <div className="mx-auto w-full max-w-3xl space-y-4 p-3 sm:p-5 pb-8">
+    <div className="pt-safe-settings h-full w-full overflow-y-auto scroll-region">
+      <div className="mx-auto w-full max-w-3xl space-y-4 px-3 sm:px-5 pb-8">
         {/* 1. Hero Banner Card */}
         <div className="flex items-center gap-4 rounded-2xl bg-[#7C3AED] p-4 sm:p-5 text-white shadow-lg shadow-[#7C3AED]/20">
           <div className="rounded-2xl bg-white/15 p-1.5 backdrop-blur-sm">

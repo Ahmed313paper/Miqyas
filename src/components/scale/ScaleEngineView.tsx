@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeftRight, BookmarkPlus, Check, Copy } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeftRight, BookmarkPlus, Check, ChevronDown, Copy, SlidersHorizontal } from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
 import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
@@ -7,7 +7,6 @@ import { formatNumber } from '../../utils/mathEngine';
 import {
   AreaScaleUnit,
   computeSheetFit,
-  computeSimultaneousScaleMatrix,
   convertAreaScale,
   convertLinearScale,
   convertScaleToScale,
@@ -40,6 +39,9 @@ export const ScaleEngineView: React.FC = () => {
   const [outUnit, setOutUnit] = useState<LinearScaleUnit>('cm');
   const [scaleRatio, setScaleRatio] = useState<number>(100);
   const [customScaleText, setCustomScaleText] = useState<string>('100');
+  const [customScaleOpen, setCustomScaleOpen] = useState<boolean>(false);
+  const [matrixOpen, setMatrixOpen] = useState<boolean>(false);
+  const customScaleInputRef = useRef<HTMLInputElement | null>(null);
 
   // Sub-tab 2: Scale <-> Scale
   const [s2sLength, setS2sLength] = useState<string>('10');
@@ -114,15 +116,16 @@ export const ScaleEngineView: React.FC = () => {
       : convertLinearScale(val, inUnit, activeScale, 'drawing-to-real', 'm');
   }, [inputVal, direction, inUnit, activeScale]);
 
-  const matrixItems = useMemo(
-    () =>
-      computeSimultaneousScaleMatrix(
-        realForMatrix,
-        direction === 'real-to-drawing' ? inUnit : 'm',
-        direction === 'real-to-drawing' ? outUnit : 'cm'
-      ),
-    [realForMatrix, direction, inUnit, outUnit]
-  );
+  const matrixItems = useMemo(() => {
+    const fromU = direction === 'real-to-drawing' ? inUnit : 'm';
+    const targetOut = direction === 'real-to-drawing' ? outUnit : 'cm';
+    return QUICK_SCALES.map((scale) => ({
+      scale,
+      value: convertLinearScale(realForMatrix, fromU, scale, 'real-to-drawing', targetOut),
+    }));
+  }, [realForMatrix, direction, inUnit, outUnit]);
+
+  const isCustomScaleActive = !(QUICK_SCALES as readonly number[]).includes(activeScale);
 
   // Sub-tab 2 computations
   const s2sResult = useMemo(
@@ -164,12 +167,12 @@ export const ScaleEngineView: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-6xl flex-col gap-3 p-3 sm:p-4 max-md:landscape:gap-1.5 max-md:landscape:p-2">
-      {/* Top 4 Segmented Tabs */}
+    <div className="mx-auto flex h-full w-full max-w-3xl flex-col gap-2.5 px-3 pt-2.5 pb-2 sm:px-4 sm:pt-3 max-md:landscape:gap-1.5 max-md:landscape:p-2">
+      {/* Compact 4-Mode Segmented Bar */}
       <div
         role="tablist"
         aria-label="Scale Engine Modes"
-        className="flex items-center gap-1.5 overflow-x-auto scroll-x-region rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 max-md:landscape:p-1 shrink-0"
+        className="flex items-center gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 max-md:landscape:p-1 shrink-0"
       >
         {tabs.map((tab) => (
           <button
@@ -178,7 +181,7 @@ export const ScaleEngineView: React.FC = () => {
             role="tab"
             aria-selected={subTab === tab.id}
             onClick={() => setSubTab(tab.id)}
-            className={`flex-1 min-h-[38px] max-md:landscape:min-h-[30px] rounded-xl px-3 py-1.5 max-md:landscape:py-1 text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+            className={`flex-auto min-h-[34px] max-md:landscape:min-h-[28px] rounded-xl px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-bold whitespace-nowrap text-center transition ${
               subTab === tab.id
                 ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -192,7 +195,7 @@ export const ScaleEngineView: React.FC = () => {
       {bridgeBadge && (
         <div
           data-testid="scale-bridge-banner"
-          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3.5 py-2 text-xs shrink-0"
+          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3 py-1.5 text-xs shrink-0"
         >
           <span className="font-semibold text-[#C4B5FD]">
             {t.scale.bridgedFrom}{' '}
@@ -212,13 +215,13 @@ export const ScaleEngineView: React.FC = () => {
 
       {/* Content Area */}
       <div className="flex-1 min-h-0 overflow-y-auto scroll-region pb-2">
-        {/* SUB-TAB 1: REAL <-> DRAWING */}
+        {/* SUB-TAB 1: REAL <-> DRAWING (Zero-Scroll Core Workflow) */}
         {subTab === 'real-drawing' && (
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 landscape:grid-cols-12">
-            {/* Controls Column */}
-            <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-6 landscape:col-span-6">
-              {/* Direction Switch */}
-              <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[var(--bg-input)] p-1 border border-[var(--border-subtle)]">
+          <div className="space-y-2.5">
+            {/* Unified Conversion Card: Direction + Input + Hero Output + Quick Scale Grid */}
+            <div className="space-y-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-4">
+              {/* Compact Low-Height Direction Switcher */}
+              <div className="flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] p-0.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -226,9 +229,9 @@ export const ScaleEngineView: React.FC = () => {
                     setInUnit('m');
                     setOutUnit('cm');
                   }}
-                  className={`min-h-[36px] rounded-lg px-2 py-1.5 text-xs font-bold transition ${
+                  className={`flex-1 min-h-[30px] rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold whitespace-nowrap transition ${
                     direction === 'real-to-drawing'
-                      ? 'bg-[#7C3AED] text-white'
+                      ? 'bg-[#7C3AED] text-white shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -237,13 +240,27 @@ export const ScaleEngineView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
+                    const next =
+                      direction === 'real-to-drawing' ? 'drawing-to-real' : 'real-to-drawing';
+                    setDirection(next);
+                    setInUnit(next === 'real-to-drawing' ? 'm' : 'cm');
+                    setOutUnit(next === 'real-to-drawing' ? 'cm' : 'm');
+                  }}
+                  aria-label={t.units.swap}
+                  className="mx-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#A78BFA] hover:bg-[var(--accent-tint)] transition"
+                >
+                  <ArrowLeftRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
                     setDirection('drawing-to-real');
                     setInUnit('cm');
                     setOutUnit('m');
                   }}
-                  className={`min-h-[36px] rounded-lg px-2 py-1.5 text-xs font-bold transition ${
+                  className={`flex-1 min-h-[30px] rounded-lg px-2 py-1 text-[11px] sm:text-xs font-bold whitespace-nowrap transition ${
                     direction === 'drawing-to-real'
-                      ? 'bg-[#7C3AED] text-white'
+                      ? 'bg-[#7C3AED] text-white shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -251,62 +268,164 @@ export const ScaleEngineView: React.FC = () => {
                 </button>
               </div>
 
-              {/* Input + Unit */}
-              <div className="grid grid-cols-3 gap-2">
-                <label className="col-span-2 block space-y-1">
-                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                    {t.scale.inputValue}
-                  </span>
-                  <NativeInput
-                    dir="ltr"
-                    inputMode="decimal"
-                    value={inputVal}
-                    onChange={(e) => setInputVal(e.target.value)}
-                    data-testid="scale-input-val"
-                    className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2.5 text-lg font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
-                  />
-                </label>
+              {/* Single-Line Input Row */}
+              <div className="flex items-center gap-2">
+                <NativeInput
+                  dir="ltr"
+                  inputMode="decimal"
+                  aria-label={t.scale.inputValue}
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  data-testid="scale-input-val"
+                  className="math-ltr min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 py-2 text-xl font-extrabold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
+                />
 
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                    {t.scale.unit}
-                  </span>
-                  <select
-                    dir="ltr"
-                    value={inUnit}
-                    onChange={(e) => setInUnit(e.target.value as LinearScaleUnit)}
-                    className="math-ltr w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 py-2.5 text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
-                  >
-                    {LINEAR_UNITS.map((u) => (
-                      <option key={u} value={u}>
-                        {u}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <select
+                  dir="ltr"
+                  aria-label={t.scale.unit}
+                  value={inUnit}
+                  onChange={(e) => setInUnit(e.target.value as LinearScaleUnit)}
+                  className="math-ltr h-[46px] w-20 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2 text-center text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
+                >
+                  {LINEAR_UNITS.map((u) => (
+                    <option key={u} value={u}>
+                      {u}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              {/* Quick Scale Pills + Custom 1 : ___ */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                    {t.scale.scaleRatio}
+              {/* Immediate Hero Output Row (Directly Below Input) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-tint)]/55 px-3 py-2.5">
+                <div
+                  dir="ltr"
+                  data-testid="scale-primary-result"
+                  className="math-ltr flex items-baseline gap-1.5 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]"
+                >
+                  <span>
+                    {Number.isFinite(primaryScaled)
+                      ? formatNumber(primaryScaled, settings.decimals)
+                      : '—'}
                   </span>
-                  <div dir="ltr" className="flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 py-1">
-                    <span className="math-ltr whitespace-nowrap shrink-0 text-xs font-bold text-[var(--text-muted)]">1 :</span>
-                    <NativeInput
-                      dir="ltr"
-                      inputMode="numeric"
-                      aria-label={t.scale.customScale}
-                      value={customScaleText}
-                      onChange={(e) => {
-                        setCustomScaleText(e.target.value);
-                        const n = Number(e.target.value);
-                        if (n > 0) setScaleRatio(n);
-                      }}
-                      className="math-ltr w-16 bg-transparent text-center text-xs font-bold text-[#A78BFA] focus:outline-none"
-                    />
+                  <span className="text-base sm:text-lg font-bold text-[#A78BFA]">{outUnit}</span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <div
+                    dir="ltr"
+                    className="flex items-center gap-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] p-0.5"
+                  >
+                    {(['cm', 'mm', 'm'] as LinearScaleUnit[]).map((u) => (
+                      <button
+                        key={u}
+                        type="button"
+                        onClick={() => setOutUnit(u)}
+                        className={`math-ltr min-h-[28px] rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
+                          outUnit === u
+                            ? 'bg-[#7C3AED] text-white'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {u}
+                      </button>
+                    ))}
                   </div>
+
+                  <button
+                    type="button"
+                    disabled={!Number.isFinite(primaryScaled)}
+                    onClick={() =>
+                      handleCopy('primary', formatNumber(primaryScaled, settings.decimals))
+                    }
+                    aria-label={t.scale.copy}
+                    data-testid="scale-copy-btn"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-40 transition"
+                  >
+                    {copiedKey === 'primary' ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!Number.isFinite(primaryScaled)}
+                    onClick={() =>
+                      sendValueToTab('calculator', primaryScaled, outUnit, 'scale')
+                    }
+                    data-testid="scale-send-calc-btn"
+                    className="flex h-8 items-center rounded-lg bg-[#7C3AED] px-2.5 text-[11px] font-bold text-white hover:bg-[#6D28D9] disabled:opacity-40 transition whitespace-nowrap"
+                  >
+                    {t.scale.sendToCalc}
+                  </button>
+                </div>
+              </div>
+
+              {/* Quick Architectural Scale Grid (4x2) + Collapsible Custom Scale Chip */}
+              <div className="space-y-2 pt-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-[var(--text-secondary)]">
+                      {t.scale.scaleRatio}
+                    </span>
+                    <span dir="ltr" className="math-ltr text-xs font-extrabold text-[#A78BFA]">
+                      1:{activeScale}
+                    </span>
+                  </div>
+
+                  {!customScaleOpen ? (
+                    <button
+                      type="button"
+                      data-testid="custom-scale-toggle"
+                      onClick={() => {
+                        setCustomScaleOpen(true);
+                        window.setTimeout(() => customScaleInputRef.current?.focus(), 40);
+                      }}
+                      className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                        isCustomScaleActive
+                          ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <SlidersHorizontal className="h-3 w-3" />
+                      <span>
+                        {t.scale.customScaleChip}
+                        {isCustomScaleActive ? ` ${activeScale}` : ''}
+                      </span>
+                    </button>
+                  ) : (
+                    <div
+                      dir="ltr"
+                      className="flex items-center gap-1.5 rounded-lg border border-[#7C3AED] bg-[var(--bg-input)] px-2 py-0.5"
+                    >
+                      <span className="math-ltr whitespace-nowrap shrink-0 text-xs font-bold text-[var(--text-muted)]">
+                        1 :
+                      </span>
+                      <NativeInput
+                        ref={customScaleInputRef}
+                        dir="ltr"
+                        inputMode="numeric"
+                        aria-label={t.scale.customScale}
+                        data-testid="custom-scale-input"
+                        value={customScaleText}
+                        onChange={(e) => {
+                          setCustomScaleText(e.target.value);
+                          const n = Number(e.target.value);
+                          if (n > 0) setScaleRatio(n);
+                        }}
+                        className="math-ltr w-14 bg-transparent text-center text-xs font-bold text-[#A78BFA] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setCustomScaleOpen(false)}
+                        aria-label={t.downloads.close}
+                        className="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] px-1"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div dir="ltr" className="grid grid-cols-4 gap-1.5">
@@ -320,7 +439,7 @@ export const ScaleEngineView: React.FC = () => {
                       }}
                       className={`math-ltr min-h-[36px] rounded-xl border text-xs font-bold transition ${
                         activeScale === s
-                          ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                          ? 'border-[#7C3AED] bg-[#7C3AED] text-white shadow-sm'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
@@ -331,77 +450,68 @@ export const ScaleEngineView: React.FC = () => {
               </div>
             </div>
 
-            {/* Result + Simultaneous Scale Matrix Column */}
-            <div className="space-y-3 lg:col-span-6 landscape:col-span-6">
-              {/* Primary Result Card */}
-              <div className="rounded-2xl border border-[#7C3AED] bg-[var(--bg-surface)] p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                    {t.scale.resultTitle} (<span dir="ltr" className="math-ltr">1:{activeScale}</span>)
-                  </span>
+            {/* Collapsible Simultaneous Scales Matrix Accordion (Collapsed by Default) */}
+            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <button
+                type="button"
+                aria-expanded={matrixOpen}
+                data-testid="scale-matrix-accordion-btn"
+                onClick={() => setMatrixOpen((prev) => !prev)}
+                className="flex w-full min-h-[46px] items-center justify-between gap-2 px-4 py-2.5 text-start transition hover:bg-white/[0.03]"
+              >
+                <span className="text-xs font-bold text-[var(--text-primary)]">
+                  {t.scale.matrixTitle}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#A78BFA] transition-transform duration-200 ${
+                    matrixOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
 
-                  <div dir="ltr" className="flex items-center gap-1 rounded-lg bg-[var(--bg-input)] p-0.5 border border-[var(--border-subtle)]">
-                    {(['cm', 'mm', 'm'] as LinearScaleUnit[]).map((u) => (
-                      <button
-                        key={u}
-                        type="button"
-                        onClick={() => setOutUnit(u)}
-                        className={`math-ltr rounded-md px-2 py-1 text-xs font-bold transition ${
-                          outUnit === u
-                            ? 'bg-[#7C3AED] text-white'
-                            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {u}
-                      </button>
-                    ))}
+              {matrixOpen && (
+                <div
+                  data-testid="scale-matrix-content"
+                  className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-input)]/60 p-3"
+                >
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                    {matrixItems.map((item) => {
+                      const outU = direction === 'real-to-drawing' ? outUnit : 'cm';
+                      const formatted = Number.isFinite(item.value)
+                        ? formatNumber(item.value, settings.decimals)
+                        : '—';
+                      return (
+                        <button
+                          key={item.scale}
+                          type="button"
+                          onClick={() => handleCopy(`m-${item.scale}`, formatted)}
+                          className="flex flex-col items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 text-start hover:border-[#7C3AED] transition"
+                        >
+                          <div className="flex w-full items-center justify-between">
+                            <span dir="ltr" className="math-ltr text-[11px] font-bold text-[#A78BFA]">
+                              1:{item.scale}
+                            </span>
+                            {copiedKey === `m-${item.scale}` ? (
+                              <Check className="h-3 w-3 text-emerald-400" />
+                            ) : (
+                              <Copy className="h-3 w-3 text-[var(--text-muted)]" />
+                            )}
+                          </div>
+                          <div
+                            dir="ltr"
+                            className="math-ltr mt-1 text-sm font-bold text-[var(--text-primary)]"
+                          >
+                            {formatted} {outU}
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
-                </div>
 
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    dir="ltr"
-                    data-testid="scale-primary-result"
-                    className="math-ltr text-3xl font-bold text-[var(--text-primary)]"
-                  >
-                    {Number.isFinite(primaryScaled)
-                      ? `${formatNumber(primaryScaled, settings.decimals)} ${outUnit}`
-                      : '—'}
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex justify-end">
                     <button
                       type="button"
                       disabled={!Number.isFinite(primaryScaled)}
-                      onClick={() =>
-                        handleCopy(
-                          'primary',
-                          formatNumber(primaryScaled, settings.decimals)
-                        )
-                      }
-                      aria-label={t.scale.copy}
-                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-40"
-                    >
-                      {copiedKey === 'primary' ? (
-                        <Check className="h-4 w-4 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!Number.isFinite(primaryScaled)}
-                      onClick={() =>
-                        sendValueToTab('calculator', primaryScaled, outUnit, 'scale')
-                      }
-                      className="min-h-[38px] rounded-xl bg-[var(--accent-tint)] border border-[var(--accent-border)] px-3 py-1.5 text-xs font-bold text-[#A78BFA] hover:bg-[#7C3AED] hover:text-white disabled:opacity-40"
-                    >
-                      {t.scale.sendToCalc}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!Number.isFinite(primaryScaled)}
-                      aria-label={t.saveToProjectBtn}
                       onClick={() =>
                         openSaveSheet({
                           defaultLabel: `${t.tabs.scale} 1:${activeScale}`,
@@ -411,50 +521,14 @@ export const ScaleEngineView: React.FC = () => {
                           source: 'scale',
                         })
                       }
-                      className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--bg-elevated)] text-[#A78BFA] hover:border-[#7C3AED] disabled:opacity-40"
+                      className="flex items-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-bold text-[#A78BFA] hover:border-[#7C3AED] disabled:opacity-40"
                     >
-                      <BookmarkPlus className="h-4 w-4" />
+                      <BookmarkPlus className="h-3.5 w-3.5" />
+                      <span>{t.saveToProjectBtn}</span>
                     </button>
                   </div>
                 </div>
-              </div>
-
-              {/* Simultaneous Scale Matrix (1:20 .. 1:500) */}
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2.5">
-                <div className="text-xs font-bold text-[var(--text-secondary)]">
-                  {t.scale.matrixTitle}
-                </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {matrixItems.map((item) => {
-                    const outU = direction === 'real-to-drawing' ? outUnit : 'cm';
-                    const formatted = Number.isFinite(item.value)
-                      ? formatNumber(item.value, settings.decimals)
-                      : '—';
-                    return (
-                      <button
-                        key={item.scale}
-                        type="button"
-                        onClick={() => handleCopy(`m-${item.scale}`, formatted)}
-                        className="flex flex-col items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] p-2.5 text-start hover:border-[#7C3AED] transition"
-                      >
-                        <div className="flex w-full items-center justify-between">
-                          <span dir="ltr" className="math-ltr text-[11px] font-bold text-[#A78BFA]">
-                            1:{item.scale}
-                          </span>
-                          {copiedKey === `m-${item.scale}` ? (
-                            <Check className="h-3 w-3 text-emerald-400" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-[var(--text-muted)]" />
-                          )}
-                        </div>
-                        <div dir="ltr" className="math-ltr mt-1 text-sm font-bold text-[var(--text-primary)]">
-                          {formatted} {outU}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              )}
             </div>
           </div>
         )}

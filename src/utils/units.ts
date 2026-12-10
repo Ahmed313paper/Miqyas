@@ -14,6 +14,8 @@ export interface UnitCategory {
   id: string;
   nameAr: string;
   nameEn: string;
+  shortAr: string;
+  shortEn: string;
   subGroups?: { id: string; nameAr: string; nameEn: string }[];
   units: UnitDefinition[];
 }
@@ -23,6 +25,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'length',
     nameAr: 'الطول والمسافة',
     nameEn: 'Length & Distance',
+    shortAr: 'الطول',
+    shortEn: 'Length',
     units: [
       { id: 'mm', symbol: 'mm', nameAr: 'ملليمتر', nameEn: 'Millimeter', toBase: 0.001 },
       { id: 'cm', symbol: 'cm', nameAr: 'سنتيمتر', nameEn: 'Centimeter', toBase: 0.01 },
@@ -39,6 +43,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'area',
     nameAr: 'المساحة',
     nameEn: 'Area',
+    shortAr: 'المساحة',
+    shortEn: 'Area',
     units: [
       { id: 'mm2', symbol: 'mm²', nameAr: 'ملليمتر مربع', nameEn: 'Square Millimeter', toBase: 1e-6 },
       { id: 'cm2', symbol: 'cm²', nameAr: 'سنتيمتر مربع', nameEn: 'Square Centimeter', toBase: 1e-4 },
@@ -56,6 +62,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'volume',
     nameAr: 'الحجم والسعة',
     nameEn: 'Volume & Capacity',
+    shortAr: 'الحجم',
+    shortEn: 'Volume',
     units: [
       { id: 'mm3', symbol: 'mm³', nameAr: 'ملليمتر مكعب', nameEn: 'Cubic Millimeter', toBase: 1e-9 },
       { id: 'ml', symbol: 'cm³/mL', nameAr: 'ملليلتر / سم³', nameEn: 'Milliliter / cm³', toBase: 1e-6 },
@@ -71,6 +79,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'mass',
     nameAr: 'الكتلة والوزن',
     nameEn: 'Mass & Weight',
+    shortAr: 'الكتلة',
+    shortEn: 'Mass',
     units: [
       { id: 'mg', symbol: 'mg', nameAr: 'ملليغرام', nameEn: 'Milligram', toBase: 1e-6 },
       { id: 'g', symbol: 'g', nameAr: 'غرام', nameEn: 'Gram', toBase: 0.001 },
@@ -84,6 +94,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'time',
     nameAr: 'الزمن',
     nameEn: 'Time',
+    shortAr: 'الزمن',
+    shortEn: 'Time',
     units: [
       { id: 'ms', symbol: 'ms', nameAr: 'مللي ثانية', nameEn: 'Millisecond', toBase: 0.001 },
       { id: 's', symbol: 's', nameAr: 'ثانية', nameEn: 'Second', toBase: 1 },
@@ -98,6 +110,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'angle',
     nameAr: 'الزوايا',
     nameEn: 'Angles',
+    shortAr: 'الزاوية',
+    shortEn: 'Angle',
     units: [
       { id: 'deg', symbol: '°', nameAr: 'درجة', nameEn: 'Degree', toBase: 1 },
       { id: 'rad', symbol: 'rad', nameAr: 'راديان', nameEn: 'Radian', toBase: 180 / Math.PI },
@@ -110,6 +124,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'force_pressure',
     nameAr: 'القوة والضغط',
     nameEn: 'Force & Pressure',
+    shortAr: 'الإجهاد',
+    shortEn: 'Stress',
     subGroups: [
       { id: 'pressure', nameAr: 'الضغط والإجهاد', nameEn: 'Pressure & Stress' },
       { id: 'force', nameAr: 'القوة', nameEn: 'Force' },
@@ -133,6 +149,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'temperature',
     nameAr: 'الحرارة',
     nameEn: 'Temperature',
+    shortAr: 'الحرارة',
+    shortEn: 'Temp',
     units: [
       { id: 'c', symbol: '°C', nameAr: 'درجة مئوية', nameEn: 'Celsius', toBase: 1 },
       { id: 'f', symbol: '°F', nameAr: 'فهرنهايت', nameEn: 'Fahrenheit', toBase: 1 },
@@ -143,6 +161,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'speed',
     nameAr: 'السرعة',
     nameEn: 'Speed',
+    shortAr: 'السرعة',
+    shortEn: 'Speed',
     units: [
       { id: 'ms_speed', symbol: 'm/s', nameAr: 'متر / ثانية', nameEn: 'Meter / second', toBase: 1 },
       { id: 'kmh', symbol: 'km/h', nameAr: 'كيلومتر / ساعة', nameEn: 'Kilometer / hour', toBase: 1 / 3.6 },
@@ -155,6 +175,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'energy_power',
     nameAr: 'الطاقة والقدرة',
     nameEn: 'Energy & Power',
+    shortAr: 'الطاقة',
+    shortEn: 'Energy',
     subGroups: [
       { id: 'energy', nameAr: 'الطاقة', nameEn: 'Energy' },
       { id: 'power', nameAr: 'القدرة', nameEn: 'Power' },
@@ -177,6 +199,8 @@ export const UNIT_CATEGORIES: UnitCategory[] = [
     id: 'data',
     nameAr: 'البيانات',
     nameEn: 'Digital Data',
+    shortAr: 'البيانات',
+    shortEn: 'Data',
     units: [
       { id: 'b', symbol: 'B', nameAr: 'بايت', nameEn: 'Byte', toBase: 1 },
       { id: 'kb', symbol: 'KB', nameAr: 'كيلوبايت (1024 B)', nameEn: 'Kilobyte', toBase: 1024 },

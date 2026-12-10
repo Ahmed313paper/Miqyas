@@ -88,15 +88,10 @@ export const EngineeringHubView: React.FC = () => {
   return (
     <div className="mx-auto flex h-full w-full max-w-4xl flex-col overflow-y-auto scroll-region p-3.5 sm:p-5">
       <div className="space-y-4 pb-4">
-        {/* Hub Header */}
-        <div className="space-y-1 px-1">
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
-            {t.engineering.hubTitle}
-          </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            {t.engineering.hubSubtitle}
-          </p>
-        </div>
+        {/* Hub Subtitle */}
+        <p className="px-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+          {t.engineering.hubSubtitle}
+        </p>
 
         {/* 5 Active Wide Engineering Tool Cards */}
         <div className="space-y-2.5">

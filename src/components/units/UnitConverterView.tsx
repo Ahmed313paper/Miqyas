@@ -1,5 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpDown, Check, Copy, Search, Star, X } from 'lucide-react';
+import {
+  ArrowUpDown,
+  Box,
+  Check,
+  ChevronDown,
+  Clock,
+  Compass,
+  Copy,
+  Gauge,
+  HardDrive,
+  LayoutGrid,
+  Ruler,
+  Scale,
+  Search,
+  Star,
+  Thermometer,
+  Wind,
+  X,
+  Zap,
+} from 'lucide-react';
 import { useAppBridge } from '../../context/AppBridgeContext';
 import { NativeInput } from '../ui/NativeInput';
 import { getCopy } from '../../utils/i18n';
@@ -9,6 +28,21 @@ import {
   formatConvertedValue,
   UNIT_CATEGORIES,
 } from '../../utils/units';
+import { UnitPickerSheet } from './UnitPickerSheet';
+
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  length: Ruler,
+  area: LayoutGrid,
+  volume: Box,
+  mass: Scale,
+  time: Clock,
+  angle: Compass,
+  force_pressure: Gauge,
+  temperature: Thermometer,
+  speed: Wind,
+  energy_power: Zap,
+  data: HardDrive,
+};
 
 function toEditableValue(val: number, decimals: number): string {
   if (!Number.isFinite(val)) return '';
@@ -32,6 +66,8 @@ export const UnitConverterView: React.FC = () => {
     showToast,
     unitsSearchOpen,
     setUnitsSearchOpen,
+    activeSubModal,
+    setActiveSubModal,
   } = useAppBridge();
   const t = getCopy(settings.language);
   const isAr = settings.language === 'ar';
@@ -162,6 +198,23 @@ export const UnitConverterView: React.FC = () => {
   const isPinned = (catId: string, unitId: string) =>
     pinnedUnits.some((p) => p.id === `${catId}:${unitId}`);
 
+  const fromUnitObj = useMemo(
+    () => compatibleUnits.find((u) => u.id === fromUnitId) ?? compatibleUnits[0],
+    [compatibleUnits, fromUnitId]
+  );
+
+  const targetUnitObj = useMemo(
+    () => compatibleUnits.find((u) => u.id === targetUnitId) ?? compatibleUnits[0],
+    [compatibleUnits, targetUnitId]
+  );
+
+  const pickerSide: 'from' | 'to' | null =
+    activeSubModal === 'unit-picker-from'
+      ? 'from'
+      : activeSubModal === 'unit-picker-to'
+      ? 'to'
+      : null;
+
   return (
     <div className="mx-auto flex h-full w-full max-w-3xl flex-col gap-2.5 px-3 pt-2.5 pb-2 sm:px-4 sm:pt-3">
       {/* Collapsible Header-Triggered Search Bar + Concise Category Pills */}
@@ -195,28 +248,42 @@ export const UnitConverterView: React.FC = () => {
           </div>
         )}
 
-        {/* Concise Single-Word Category Pills */}
+        {/* Wider Category Bar with Left-Side Icons & Subtle Vertical Hairline Dividers */}
         <div
           role="tablist"
           aria-label="Unit Categories"
-          className="flex items-center gap-1.5 overflow-x-auto scroll-x-region pb-0.5"
+          data-testid="units-category-bar"
+          className="flex items-center gap-1 overflow-x-auto scroll-x-region rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5"
         >
-          {UNIT_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategoryId === cat.id}
-              onClick={() => handleSelectCategory(cat.id)}
-              className={`min-h-[34px] shrink-0 rounded-xl px-3 py-1 text-xs font-bold whitespace-nowrap transition ${
-                selectedCategoryId === cat.id
-                  ? 'bg-[#7C3AED] text-white shadow-sm'
-                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {isAr ? cat.shortAr : cat.shortEn}
-            </button>
-          ))}
+          {UNIT_CATEGORIES.map((cat, idx) => {
+            const CategoryIcon = CATEGORY_ICONS[cat.id] ?? Ruler;
+            const isActive = selectedCategoryId === cat.id;
+            return (
+              <React.Fragment key={cat.id}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  data-testid={`unit-cat-${cat.id}`}
+                  onClick={() => handleSelectCategory(cat.id)}
+                  className={`flex min-w-max shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs whitespace-nowrap transition ${
+                    isActive
+                      ? 'bg-[#7C3AED] text-white shadow-sm'
+                      : 'text-[var(--text-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <span className="font-semibold">{isAr ? cat.shortAr : cat.shortEn}</span>
+                  <CategoryIcon className="h-4 w-4 shrink-0" />
+                </button>
+                {idx < UNIT_CATEGORIES.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="h-5 w-[1px] shrink-0 bg-black/10 dark:bg-white/10"
+                  />
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
 
         {activeCategory.subGroups && activeCategory.subGroups.length > 0 && (
@@ -262,18 +329,24 @@ export const UnitConverterView: React.FC = () => {
               className="math-ltr min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2 text-lg sm:text-xl font-extrabold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
             />
 
-            <select
-              value={fromUnitId}
-              onChange={(e) => setFromUnitId(e.target.value)}
+            <button
+              type="button"
+              onClick={() => setActiveSubModal('unit-picker-from')}
+              aria-haspopup="dialog"
               aria-label={t.units.fromUnit}
-              className="h-[44px] w-32 sm:w-44 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
+              data-testid="unit-from-trigger"
+              className="flex h-[44px] w-36 sm:w-44 shrink-0 items-center justify-between gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[#7C3AED] transition"
             >
-              {compatibleUnits.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {isAr ? u.nameAr : u.nameEn} {u.symbol}
-                </option>
-              ))}
-            </select>
+              <span className="flex min-w-0 items-center gap-1.5 truncate">
+                <span className="truncate">
+                  {fromUnitObj ? (isAr ? fromUnitObj.nameAr : fromUnitObj.nameEn) : fromUnitId}
+                </span>
+                <span dir="ltr" className="math-ltr shrink-0 text-[11px] font-semibold text-[#A78BFA]">
+                  {fromUnitObj?.symbol}
+                </span>
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            </button>
           </div>
 
           {/* Centered Hairline Swap Divider (⇅) */}
@@ -334,18 +407,24 @@ export const UnitConverterView: React.FC = () => {
               </button>
             </div>
 
-            <select
-              value={targetUnitId}
-              onChange={(e) => setTargetUnitId(e.target.value)}
-              aria-label="Target Unit"
-              className="h-[44px] w-32 sm:w-44 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] focus:border-[#7C3AED] focus:outline-none"
+            <button
+              type="button"
+              onClick={() => setActiveSubModal('unit-picker-to')}
+              aria-haspopup="dialog"
+              aria-label={t.units.targetUnit}
+              data-testid="unit-to-trigger"
+              className="flex h-[44px] w-36 sm:w-44 shrink-0 items-center justify-between gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[#7C3AED] transition"
             >
-              {compatibleUnits.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {isAr ? u.nameAr : u.nameEn} {u.symbol}
-                </option>
-              ))}
-            </select>
+              <span className="flex min-w-0 items-center gap-1.5 truncate">
+                <span className="truncate">
+                  {targetUnitObj ? (isAr ? targetUnitObj.nameAr : targetUnitObj.nameEn) : targetUnitId}
+                </span>
+                <span dir="ltr" className="math-ltr shrink-0 text-[11px] font-semibold text-[#A78BFA]">
+                  {targetUnitObj?.symbol}
+                </span>
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            </button>
           </div>
 
           {/* Two Subtle Compact Action Pills Underneath */}
@@ -463,6 +542,26 @@ export const UnitConverterView: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Custom Miqyas Unit Picker Bottom Sheet (replaces native OS select) */}
+      <UnitPickerSheet
+        isOpen={pickerSide !== null}
+        title={t.units.pickerTitle}
+        searchPlaceholder={t.units.pickerSearchPlaceholder}
+        noResultsText={t.units.noResults}
+        closeLabel={t.downloads.close}
+        units={compatibleUnits}
+        selectedUnitId={pickerSide === 'to' ? targetUnitId : fromUnitId}
+        isAr={isAr}
+        onSelect={(unitId) => {
+          if (pickerSide === 'to') {
+            setTargetUnitId(unitId);
+          } else if (pickerSide === 'from') {
+            setFromUnitId(unitId);
+          }
+        }}
+        onClose={() => setActiveSubModal(null)}
+      />
     </div>
   );
 };

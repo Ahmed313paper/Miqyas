@@ -129,9 +129,11 @@ export const AppBridgeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const setActiveTab = useCallback((tab: TabId) => {
     setActiveTabRaw(tab);
-    setActiveSubModal((prev) =>
-      tab !== 'engineering' && prev && ENGINEERING_SUBPAGES.has(prev) ? null : prev
-    );
+    setActiveSubModal((prev) => {
+      if (tab !== 'engineering' && prev && ENGINEERING_SUBPAGES.has(prev)) return null;
+      if (tab !== 'units' && (prev === 'unit-picker-from' || prev === 'unit-picker-to')) return null;
+      return prev;
+    });
   }, []);
 
   const applyThemeAndDirection = useCallback((s: AppSettings) => {

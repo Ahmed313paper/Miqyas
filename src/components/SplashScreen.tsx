@@ -47,7 +47,7 @@ const RIGHT_EDGE_TICKS = [
 /**
  * Exact 5 dissolving white square pixels near bottom-left corner
  */
-const MIVRA_PIXELS = [
+const MIRVA_PIXELS = [
   { x: 16.5, y: 64.5, size: 6.2, delay: '1.17s' },
   { x: 27.0, y: 68.0, size: 5.4, delay: '1.19s' },
   { x: 25.5, y: 78.0, size: 4.2, delay: '1.21s' },
@@ -236,9 +236,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
             <polygon points="40,73 45,68 48,71 43,76" className="miqyas-notch" />
           </g>
 
-          {/* Stage 4b (1.17s - 1.40s): 5 MIVRA White Pixel Squares Detach & Lock */}
+          {/* Stage 4b (1.17s - 1.40s): 5 MIRVA White Pixel Squares Detach & Lock */}
           <g fill="#FFFFFF">
-            {MIVRA_PIXELS.map((px, idx) => (
+            {MIRVA_PIXELS.map((px, idx) => (
               <rect
                 key={`px-${idx}`}
                 x={px.x}

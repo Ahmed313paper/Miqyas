@@ -13,7 +13,7 @@ export interface NativeInputProps
 }
 
 /**
- * MIVRA Rule 12 Hardened Input:
+ * MIRVA Rule 12 Hardened Input:
  * - Uses type="search" + neutral mq_f_* name + anti-autofill attributes to suppress
  *   Android Chrome's Key / Credit Card / Location accessory bar above Gboard.
  * - Preserves decimal/numeric mobile keypads and Arabic/Persian digit conversion.

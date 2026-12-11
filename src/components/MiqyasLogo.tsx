@@ -86,9 +86,9 @@ export const MiqyasLogo: React.FC<MiqyasLogoProps> = ({
 };
 
 /**
- * MIVRA split white-and-purple pixelated leaf emblem + wordmark for Settings footer.
+ * MIRVA split white-and-purple pixelated leaf emblem + wordmark for Settings footer.
  */
-export const MivraEmblem: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const MirvaEmblem: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
     width="36"
     height="36"

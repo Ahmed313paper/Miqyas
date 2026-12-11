@@ -4,7 +4,7 @@ export const COPY = {
   ar: {
     brandTitle: 'مِقياس — Miqyas',
     brandShort: 'مِقياس',
-    heroSubtitle: 'الإصدار V1.2 • منظومة MIVRA',
+    heroSubtitle: 'الإصدار V1.2 • منظومة MIRVA',
     downloadApp: 'تحميل التطبيق',
     tabs: {
       calculator: 'الحاسبة',
@@ -371,7 +371,7 @@ export const COPY = {
       shareQr: 'مشاركة التطبيق (QR)',
       aboutApp: 'حول التطبيق',
       footerDesc:
-        'من تطوير MIVRA (ميرفا) — رفيق هندسي وحاسبة علمية تعمل محلياً بالكامل بدون سحابة أو تتبع.',
+        'من تطوير MIRVA (ميرفا) — رفيق هندسي وحاسبة علمية تعمل محلياً بالكامل بدون سحابة أو تتبع.',
       clearHistoryBtn: 'مسح سجل الحاسبة',
       clearPinnedBtn: 'مسح الوحدات المثبتة',
       exportJson: 'تصدير نسخة JSON',
@@ -395,7 +395,7 @@ export const COPY = {
       detectedOs: 'النظام المكتشف',
       androidTitle: 'Android / HarmonyOS',
       androidDesc: 'حزمة APK أصلية جاهزة للتثبيت والعمل دون إنترنت.',
-      downloadApk: 'تحميل ملف APK من MIVRA',
+      downloadApk: 'تحميل ملف APK من MIRVA',
       iosTitle: 'iOS / iPadOS (Safari)',
       iosDesc: 'اتبع الخطوات التالية لإضافة مِقياس إلى الشاشة الرئيسية:',
       iosStep1: '1. اضغط على زر المشاركة (Share) في شريط Safari السفلي أو العلوي.',
@@ -414,7 +414,7 @@ export const COPY = {
   en: {
     brandTitle: 'مِقياس — Miqyas',
     brandShort: 'Miqyas',
-    heroSubtitle: 'Version V1.2 • MIVRA Suite',
+    heroSubtitle: 'Version V1.2 • MIRVA Suite',
     downloadApp: 'Get App',
     tabs: {
       calculator: 'Calculator',
@@ -781,7 +781,7 @@ export const COPY = {
       shareQr: 'Share App (QR)',
       aboutApp: 'About App',
       footerDesc:
-        'Built by MIVRA — an offline-first engineering companion & scientific calculator with zero cloud tracking.',
+        'Built by MIRVA — an offline-first engineering companion & scientific calculator with zero cloud tracking.',
       clearHistoryBtn: 'Clear Calculator History',
       clearPinnedBtn: 'Clear Pinned Units',
       exportJson: 'Export JSON Backup',
@@ -805,7 +805,7 @@ export const COPY = {
       detectedOs: 'Detected OS',
       androidTitle: 'Android / HarmonyOS',
       androidDesc: 'Native APK package ready for offline engineering work.',
-      downloadApk: 'Download APK from MIVRA',
+      downloadApk: 'Download APK from MIRVA',
       iosTitle: 'iOS / iPadOS (Safari)',
       iosDesc: 'Follow these steps to add Miqyas to your Home Screen:',
       iosStep1: '1. Tap the Share button in Safari toolbar.',

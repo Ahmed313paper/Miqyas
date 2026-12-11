@@ -21,7 +21,7 @@ import { ThemeMode } from '../../types/miqyas';
 import { exportBackup, importBackup } from '../../utils/db';
 import { getCopy } from '../../utils/i18n';
 import { generateQRMatrix } from '../../utils/qrSvg';
-import { MiqyasLogo, MivraEmblem } from '../MiqyasLogo';
+import { MiqyasLogo, MirvaEmblem } from '../MiqyasLogo';
 
 export const SettingsView: React.FC = () => {
   const {
@@ -543,9 +543,9 @@ export const SettingsView: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-center justify-center gap-1 border-t border-[var(--border-subtle)] pt-4">
-            <MivraEmblem />
+            <MirvaEmblem />
             <span className="math-ltr text-xs font-extrabold tracking-[0.22em] text-[var(--text-primary)]">
-              MIVRA
+              MIRVA
             </span>
             <span className="text-[11px] font-semibold text-[var(--text-muted)]">ميرفا</span>
           </div>

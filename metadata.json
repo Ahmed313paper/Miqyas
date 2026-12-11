@@ -1,6 +1,6 @@
 {
   "name": "مِقياس — Miqyas",
-  "description": "منظومة MIVRA الهندسية — حاسبة علمية متقدمة ومحول وحدات عالمي يعمل محلياً بالكامل بدون إنترنت.",
+  "description": "منظومة MIRVA الهندسية — حاسبة علمية متقدمة ومحول وحدات عالمي يعمل محلياً بالكامل بدون إنترنت.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
